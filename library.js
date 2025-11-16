@@ -30,6 +30,9 @@ class LibraryItem {
     }
 
     checkOut() {
+        if (this.isAvailable = false) {
+            console.log("This item isn't available for checkout, sorry");
+        }
         this.isAvailable = false;
     }
 
@@ -39,10 +42,16 @@ class LibraryItem {
 }
 
 class Book extends LibraryItem {
-    constructor(title, id, isAvailable, author, genre) {
+    constructor(title, id, isAvailable, author, genre, pages, currentPage = 1) {
         super(title, id, isAvailable);
         this.author = author;
         this.genre = genre;
+        this.pages = pages;
+        this.currentPage = currentPage;
+    }
+
+    markPage(page) {
+        this.currentPage = page;
     }
 }
 
@@ -51,6 +60,10 @@ class DVD extends LibraryItem {
         super(title, id, isAvailable);
         this.director = director;
         this.duration = duration;
+    }
+
+    durationInHours() {
+        console.log(`${this.title} is ${Math.floor(this.duration/60.00)} hours and ${this.duration%60.0} minutes long`);
     }
 }
 
@@ -62,10 +75,22 @@ class Magazine extends LibraryItem {
     }
 }
 
-let animalBook = new Book('Fuzz', 12324, true, 'Mary Roach', 'Non-fiction');
-let airbudMovie = new DVD('AirBud', 32411, false, 'Micheal', '84 minutes');
+let animalBook = new Book('Fuzz', 12324, true, 'Mary Roach', 'Non-fiction', 248);
+let poppyBook = new Book('Poppy', 13448, false, 'Abby', "Children's Fiction", 224, 35);
+let airbudMovie = new DVD('AirBud', 32411, false, 'Micheal', 84);
 let ngMagazine = new Magazine('Great Whites of the North', 41167, true, 205, 'National Geographic');
 
 console.log(animalBook);
 console.log(airbudMovie);
 console.log(ngMagazine);
+console.log(poppyBook);
+
+airbudMovie.returnItem();
+ngMagazine.checkOut();
+
+console.log(`Is ${airbudMovie.title} available?:  ${airbudMovie.isAvailable}`);
+console.log(`Is ${ngMagazine.title} available?:  ${ngMagazine.isAvailable}`);
+
+poppyBook.markPage(57);
+console.log(`You are on page ${poppyBook.currentPage} of ${poppyBook.title}`);
+airbudMovie.durationInHours();
